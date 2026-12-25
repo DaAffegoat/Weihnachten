@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frohe Weihnachten!</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 2rem;
+    overflow: hidden; text-align: center; color: #fdf6e3;
+    background: linear-gradient(#0b1d3a, #1d3b5c 70%, #dfe9f2 70.2%, #fff);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  main { position: relative; z-index: 1; }
+  .tree { font-size: clamp(6rem, 25vw, 11rem); line-height: 1.1; }
+  .card { background: #8c1c2b; padding: 1.5rem 2rem; border-radius: 12px; box-shadow: 0 8px 30px #0006; }
+  h1 { font-size: clamp(1.8rem, 7vw, 3.2rem); margin-bottom: .5rem; }
+  p { font-size: 1.15rem; line-height: 1.5; }
+  .flake { position: fixed; top: -2rem; color: #fff; animation: fall linear infinite; pointer-events: none; }
+  @keyframes fall { to { transform: translate(4rem, 110vh) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .flake { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="tree" aria-hidden="true">🎄</div>
+  <div class="card">
+    <h1>Frohe Weihnachten!</h1>
+    <p>Besinnliche Feiertage und einen guten Rutsch ins neue Jahr.</p>
+  </div>
+</main>
+<script>
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement('span');
+    f.className = 'flake';
+    f.textContent = '❄';
+    f.setAttribute('aria-hidden', 'true');
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = 0.6 + Math.random() * 1.2 + 'rem';
+    f.style.opacity = 0.4 + Math.random() * 0.6;
+    f.style.animationDuration = 7 + Math.random() * 10 + 's';
+    f.style.animationDelay = -Math.random() * 17 + 's';
+    document.body.append(f);
+  }
+</script>
+</body>
+</html>
