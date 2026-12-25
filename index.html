@@ -13,7 +13,7 @@
     font-family: Georgia, "Times New Roman", serif;
   }
   main { position: relative; z-index: 1; }
-  .tree { font-size: clamp(6rem, 25vw, 11rem); line-height: 1.1; }
+  .scene { display: block; width: min(calc(100vw - 4rem), 480px, 80vh); height: auto; margin: 0 auto 1rem; }
   .card { background: #8c1c2b; padding: 1.5rem 2rem; border-radius: 12px; box-shadow: 0 8px 30px #0006; }
   h1 { font-size: clamp(1.8rem, 7vw, 3.2rem); margin-bottom: .5rem; }
   p { font-size: 1.15rem; line-height: 1.5; }
@@ -24,10 +24,39 @@
 </head>
 <body>
 <main>
-  <div class="tree" aria-hidden="true">🎄</div>
+  <svg class="scene" viewBox="0 0 480 300" role="img" aria-label="Der Weihnachtsmann repariert einen Computer">
+    <ellipse cx="240" cy="284" rx="225" ry="12" fill="#0b1d3a" opacity=".35"/>
+    <!-- Baum -->
+    <rect x="66" y="250" width="18" height="32" fill="#6b4226"/>
+    <path d="M75 70 30 150h22L18 205h26L8 258h134l-36-53h26l-34-55h22z" fill="#2e7d4f"/>
+    <path d="m75 48 6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="#ffd34d"/>
+    <g fill="#ffd34d"><circle cx="62" cy="135" r="6"/><circle cx="104" cy="192" r="6"/><circle cx="42" cy="240" r="6"/></g>
+    <g fill="#e2574c"><circle cx="88" cy="150" r="6"/><circle cx="50" cy="190" r="6"/><circle cx="108" cy="244" r="6"/></g>
+    <!-- Tisch -->
+    <rect x="170" y="222" width="295" height="12" rx="4" fill="#a8713f"/>
+    <path d="M186 234h14v50h-14zM436 234h14v50h-14z" fill="#855528"/>
+    <!-- Weihnachtsmann -->
+    <path d="M178 222c0-62 18-88 57-88s57 26 57 88z" fill="#c62f3b"/>
+    <circle cx="235" cy="108" r="36" fill="#f6c9a4"/>
+    <path d="M197 108c0 50 18 72 38 72s38-22 38-72c-10 14-22 12-38 12s-28 2-38-12z" fill="#fff"/>
+    <circle cx="223" cy="100" r="4" fill="#222"/><circle cx="249" cy="100" r="4" fill="#222"/>
+    <circle cx="236" cy="112" r="8" fill="#e8907a"/>
+    <path d="M200 84c4-40 40-62 84-34l-8 12c-6-4-10-4-12-2l8 24z" fill="#c62f3b"/>
+    <rect x="193" y="78" width="85" height="16" rx="8" fill="#fff"/><circle cx="283" cy="58" r="11" fill="#fff"/>
+    <!-- Computer -->
+    <rect x="340" y="98" width="108" height="78" rx="7" fill="#d5dbe1"/>
+    <rect x="349" y="107" width="90" height="60" rx="3" fill="#17324d"/>
+    <text x="394" y="147" text-anchor="middle" font-family="monospace" font-size="28" fill="#8ef0a8">:-)</text>
+    <path d="M384 176h20v34h-20z" fill="#b4bcc5"/><rect x="358" y="208" width="72" height="14" rx="4" fill="#d5dbe1"/>
+    <!-- Arm mit Schraubendreher -->
+    <path d="M268 168q22 26 48 4" fill="none" stroke="#a92531" stroke-width="24" stroke-linecap="round"/>
+    <path d="m322 166 24-20" stroke="#eef2f5" stroke-width="5"/>
+    <path d="m308 178 16-14" stroke="#ffb02e" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="315" cy="173" r="11" fill="#2f5d3a"/>
+  </svg>
   <div class="card">
     <h1>Frohe Weihnachten!</h1>
-    <p>Besinnliche Feiertage und einen guten Rutsch ins neue Jahr.</p>
+    <p>Besinnliche Feiertage!</p>
   </div>
 </main>
 <script>
